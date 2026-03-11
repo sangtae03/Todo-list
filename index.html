@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Workspace</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <div class="logo" aria-hidden="true"></div>
+                <div class="brand">
+                    <div class="brand__title">Mini Workspace</div>
+                    <div class="brand__subtitle" id="brand-subtitle">개인용 대시보드</div>
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="메인 메뉴">
+                <a class="nav__item" href="#/home" data-route="/home">
+                    <span class="nav__icon" aria-hidden="true">🏠</span>
+                    <span>홈</span>
+                </a>
+                <a class="nav__item" href="#/todo" data-route="/todo">
+                    <span class="nav__icon" aria-hidden="true">✅</span>
+                    <span>할 일</span>
+                </a>
+                <a class="nav__item" href="#/notes" data-route="/notes">
+                    <span class="nav__icon" aria-hidden="true">🗒️</span>
+                    <span>노트</span>
+                </a>
+                <a class="nav__item" href="#/focus" data-route="/focus">
+                    <span class="nav__icon" aria-hidden="true">⏱️</span>
+                    <span>집중</span>
+                </a>
+                <a class="nav__item" href="#/settings" data-route="/settings">
+                    <span class="nav__icon" aria-hidden="true">⚙️</span>
+                    <span>설정</span>
+                </a>
+            </nav>
+
+            <div class="sidebar__footer">
+                <button class="btn btn--ghost btn--sm" type="button" id="theme-toggle">
+                    <span class="btn__icon" aria-hidden="true">🌓</span>
+                    <span>테마</span>
+                </button>
+                <button class="btn btn--ghost btn--sm" type="button" id="cmdk-open">
+                    <span class="btn__icon" aria-hidden="true">⌘</span>
+                    <span>빠른 실행</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="shell">
+            <header class="topbar">
+                <div class="topbar__left">
+                    <button class="btn btn--ghost btn--sm only-mobile" type="button" id="sidebar-toggle" aria-label="사이드바 열기/닫기">☰</button>
+                    <div class="page-title">
+                        <div class="page-title__kicker" id="page-kicker">Workspace</div>
+                        <h1 class="page-title__title" id="page-title">홈</h1>
+                    </div>
+                </div>
+                <div class="topbar__right">
+                    <div class="search">
+                        <input class="input input--sm" id="global-search" type="search" placeholder="검색 (예: todo, note)..." autocomplete="off" />
+                    </div>
+                    <button class="btn btn--outline btn--sm" type="button" id="export-btn">내보내기</button>
+                    <button class="btn btn--default btn--sm" type="button" id="import-btn">가져오기</button>
+            </div>
+        </header>
+
+            <main class="main" id="main" tabindex="-1">
+                <section class="page" data-page="/home">
+                    <div class="grid grid--2">
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">오늘의 요약</h2>
+                                <p class="card__desc">로컬에 저장되는 개인 워크스페이스</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="stats">
+                                    <div class="stat">
+                                        <div class="stat__label">진행 중</div>
+                                        <div class="stat__value" id="stat-active">0</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat__label">완료</div>
+                                        <div class="stat__value" id="stat-done">0</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat__label">노트</div>
+                                        <div class="stat__value" id="stat-notes">0</div>
+                                    </div>
+                                </div>
+                                <div class="row row--gap">
+                                    <a class="btn btn--default" href="#/todo">할 일 관리</a>
+                                    <a class="btn btn--outline" href="#/focus">집중 타이머</a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">빠른 추가</h2>
+                                <p class="card__desc">할 일/노트를 즉시 기록하세요</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="stack">
+                                    <div class="field">
+                                        <label class="label" for="quick-todo">할 일</label>
+                                        <div class="row">
+                                            <input class="input" id="quick-todo" type="text" placeholder="예: 보고서 초안 작성" maxlength="100" autocomplete="off" />
+                                            <button class="btn btn--default" type="button" id="quick-todo-add">추가</button>
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="quick-note">노트</label>
+                                        <textarea class="textarea" id="quick-note" placeholder="간단 메모..." rows="4"></textarea>
+                                        <div class="row row--right">
+                                            <button class="btn btn--outline" type="button" id="quick-note-add">저장</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="card">
+                        <div class="card__header">
+                            <h2 class="card__title">최근 항목</h2>
+                            <p class="card__desc">가장 최근에 추가한 할 일/노트</p>
+                        </div>
+                        <div class="card__content">
+                            <div class="recent" id="recent"></div>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page" data-page="/todo">
+                    <section class="card">
+                        <div class="card__header row row--between row--gap">
+                            <div>
+                                <h2 class="card__title">할 일</h2>
+                                <p class="card__desc">드래그 정렬, 필터, 저장, 단축키 지원</p>
+                            </div>
+                            <div class="row row--gap">
+                                <button class="btn btn--outline btn--sm" type="button" id="todo-clear-completed">완료 삭제</button>
+                                <button class="btn btn--destructive btn--sm" type="button" id="todo-clear-all">전체 삭제</button>
+                            </div>
+                        </div>
+                        <div class="card__content">
+                            <div class="row row--gap">
+                                <input type="text" id="todo-input" class="input" placeholder="새 할 일을 입력하세요 (Enter)" maxlength="100" autocomplete="off" />
+                                <button type="button" id="add-btn" class="btn btn--default">추가</button>
+                            </div>
+                            <div class="row row--between row--gap row--wrap">
+                                <div class="segmented" role="tablist" aria-label="필터">
+                                    <button type="button" class="segmented__btn is-active" data-filter="all">전체</button>
+                                    <button type="button" class="segmented__btn" data-filter="active">진행 중</button>
+                                    <button type="button" class="segmented__btn" data-filter="completed">완료</button>
+                                </div>
+                                <div class="row row--gap">
+                                    <input class="input input--sm" id="todo-search" type="search" placeholder="할 일 검색..." autocomplete="off" />
+                                    <span class="badge" id="count">0</span>
+                                </div>
+                            </div>
+                            <ul id="todo-list" class="todo-list" aria-label="할 일 목록"></ul>
+                            <p class="muted">팁: 항목을 드래그해서 순서를 바꿀 수 있어요.</p>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page" data-page="/notes">
+                    <div class="grid grid--2">
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">노트 작성</h2>
+                                <p class="card__desc">자동 저장 + 태그 + 검색</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="stack">
+                                    <div class="field">
+                                        <label class="label" for="note-title">제목</label>
+                                        <input class="input" id="note-title" type="text" placeholder="예: 회의 메모" maxlength="80" autocomplete="off" />
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="note-tags">태그 (쉼표로 구분)</label>
+                                        <input class="input" id="note-tags" type="text" placeholder="예: work, idea" maxlength="80" autocomplete="off" />
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="note-body">내용</label>
+                                        <textarea class="textarea" id="note-body" rows="10" placeholder="여기에 적으세요..."></textarea>
+                                    </div>
+                                    <div class="row row--between row--gap">
+                                        <button class="btn btn--outline" type="button" id="note-clear">비우기</button>
+                                        <button class="btn btn--default" type="button" id="note-save">저장</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <div class="card__header row row--between row--gap">
+                                <div>
+                                    <h2 class="card__title">내 노트</h2>
+                                    <p class="card__desc">클릭해서 편집, 삭제 가능</p>
+                                </div>
+                                <input class="input input--sm" id="note-search" type="search" placeholder="노트 검색..." autocomplete="off" />
+                            </div>
+                            <div class="card__content">
+                                <div class="note-list" id="note-list" aria-label="노트 목록"></div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="page" data-page="/focus">
+                    <div class="grid grid--2">
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">집중 타이머</h2>
+                                <p class="card__desc">Pomodoro (25/5) 기본, 커스텀 가능</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="timer">
+                                    <div class="timer__time" id="timer-time">25:00</div>
+                                    <div class="timer__meta">
+                                        <span class="badge" id="timer-mode">FOCUS</span>
+                                        <span class="muted" id="timer-round">Round 1</span>
+                                    </div>
+                                    <div class="row row--gap row--center row--wrap">
+                                        <button class="btn btn--default" type="button" id="timer-start">시작</button>
+                                        <button class="btn btn--outline" type="button" id="timer-pause">일시정지</button>
+                                        <button class="btn btn--ghost" type="button" id="timer-reset">리셋</button>
+                                    </div>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="grid grid--3">
+                                    <div class="field">
+                                        <label class="label" for="focus-min">집중(분)</label>
+                                        <input class="input input--sm" id="focus-min" type="number" min="1" max="120" value="25" />
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="break-min">휴식(분)</label>
+                                        <input class="input input--sm" id="break-min" type="number" min="1" max="60" value="5" />
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="longbreak-min">긴 휴식(분)</label>
+                                        <input class="input input--sm" id="longbreak-min" type="number" min="1" max="60" value="15" />
+                                    </div>
+                                </div>
+                                <p class="muted">브라우저 알림 권한을 허용하면, 종료 시 알림을 띄울 수 있어요.</p>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">집중 로그</h2>
+                                <p class="card__desc">로컬에 저장되는 세션 기록</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="row row--between row--gap">
+                                    <button class="btn btn--outline btn--sm" type="button" id="notify-enable">알림 켜기</button>
+                                    <button class="btn btn--destructive btn--sm" type="button" id="focus-clear-log">로그 삭제</button>
+                                </div>
+                                <div class="focus-log" id="focus-log"></div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="page" data-page="/settings">
+                    <div class="grid grid--2">
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">프로필</h2>
+                                <p class="card__desc">이름과 소개를 저장해요</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="stack">
+                                    <div class="field">
+                                        <label class="label" for="profile-name">이름</label>
+                                        <input class="input" id="profile-name" type="text" placeholder="예: st060" maxlength="40" autocomplete="off" />
+                                    </div>
+                                    <div class="field">
+                                        <label class="label" for="profile-bio">소개</label>
+                                        <textarea class="textarea" id="profile-bio" rows="4" placeholder="간단한 소개..."></textarea>
+                                    </div>
+                                    <div class="row row--right row--gap">
+                                        <button class="btn btn--default" type="button" id="profile-save">저장</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <div class="card__header">
+                                <h2 class="card__title">데이터</h2>
+                                <p class="card__desc">로컬 데이터 내보내기/가져오기</p>
+                            </div>
+                            <div class="card__content">
+                                <div class="stack">
+                                    <div class="callout">
+                                        <div class="callout__title">안전 안내</div>
+                                        <div class="callout__desc">이 앱은 서버가 없고, 데이터는 브라우저의 로컬스토리지에 저장돼요.</div>
+                                    </div>
+                                    <div class="row row--gap row--wrap">
+                                        <button class="btn btn--outline" type="button" id="data-export">JSON 내보내기</button>
+                                        <button class="btn btn--default" type="button" id="data-import">JSON 가져오기</button>
+                                        <button class="btn btn--destructive" type="button" id="data-reset">초기화</button>
+                                    </div>
+                                    <input type="file" id="import-file" accept="application/json" hidden />
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="toaster" id="toaster" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="dialog-backdrop" id="dialog-backdrop" hidden>
+            <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+                <div class="dialog__header">
+                    <div class="dialog__title" id="dialog-title">빠른 실행</div>
+                    <button class="btn btn--ghost btn--sm" type="button" id="dialog-close" aria-label="닫기">✕</button>
+                </div>
+                <div class="dialog__content">
+                    <input class="input" id="cmdk-input" type="search" placeholder="예: todo, notes, focus, settings" autocomplete="off" />
+                    <div class="cmdk" id="cmdk-list" role="listbox" aria-label="명령 목록"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="pwa.js"></script>
+</body>
+</html>
